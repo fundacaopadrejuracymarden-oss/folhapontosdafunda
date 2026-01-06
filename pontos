@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Fundação Juracy Marden – Sistema de Ponto</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial;background:#f2f4f7}
+header{background:linear-gradient(90deg,#0b3d91,#002f6c);color:#fff;padding:30px}
+main{max-width:1100px;margin:40px auto;padding:20px}
+.card{background:#fff;border-radius:10px;padding:30px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+button{margin-top:20px;padding:14px;width:100%;background:#0b3d91;color:#fff;border:none;border-radius:6px;font-size:16px}
+input{width:100%;padding:12px;margin-top:8px}
+a{display:block;margin-top:20px;color:#0b3d91;font-weight:bold;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Fundação Juracy Marden</h1>
+<p>Sistema Oficial de Registro de Ponto dos Funcionários</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Registro de Ponto</h2>
+<input id="mat" placeholder="Matrícula do Funcionário">
+<button onclick="registrar()">Registrar Entrada / Saída</button>
+<a href="login.html">Área do Administrador</a>
+</div>
+</main>
+
+<script>
+function registrar(){
+ let mat=document.getElementById('mat').value;
+ if(!mat){alert('Informe a matrícula');return;}
+ let dados=JSON.parse(localStorage.getItem('pontos')||'[]');
+ dados.push({matricula:mat,data:new Date().toLocaleString()});
+ localStorage.setItem('pontos',JSON.stringify(dados));
+ alert('Ponto registrado com sucesso');
+}
+</script>
+
+</body>
+</html>
